@@ -27,6 +27,7 @@ node tests/teste-dados-fallback.js
 node tests/teste-bloqueio-salvamento.js
 node tests/teste-bloqueio-kit-medico.js
 node tests/teste-lotes-historico.js
+node tests/teste-kit-filtros.js
 ```
 
 Funciona tanto rodando da raiz do repositório quanto de dentro da própria pasta
@@ -41,6 +42,7 @@ diretório de onde o comando foi chamado.
 | `teste-bloqueio-salvamento.js` | Bloqueio do botão de salvar quando o estado do Supabase não pôde ser confirmado ao carregar (Linha Principal) | 5 cenários |
 | `teste-bloqueio-kit-medico.js` | Mesmo bloqueio, mas para o Kit Médico (carrega/salva de forma independente da Linha Principal) | 3 cenários |
 | `teste-lotes-historico.js` | Lotes arquivados (`lotes_historico`, ver seção 3.7 do README principal): soma com `lotes` ao carregar (nos dois dashboards), marcação `_historico`, e roteamento de gravação/exclusão pela tabela certa conforme a conta logada | 6 cenários |
+| `teste-kit-filtros.js` | Filtros de período do Kit Médico: agrupamento mensal/trimestral/semestral, soma e % ponderado de descarte, intervalo De/Até, e presença dos controles nos dois HTMLs | 7 grupos |
 
 ## O que isso NÃO substitui
 
