@@ -417,20 +417,67 @@ gráficos. Detalhes na seção 8. A interface voltou ao tamanho fixo original.
 Se reintroduzir responsividade no futuro, ver a ressalva técnica registrada lá
 antes de escolher a técnica.
 
+### 6.8 Convenção visual — grade de 8px (Dash_Visualização, 11/11/2026)
+
+O `Dash_Visualização.html` segue a regra de 8 (8pt grid): `padding`, `margin` e `gap`
+usam múltiplos de 8, com 4px e 12px/20px como meio-passo para detalhes finos (hoje
+~99% dos valores estão na grade). Escala tipográfica: 10 / 11 / 12 / 14 / 16 / 20 / 24 /
+28px. Raios de borda: 4 / 8 / 12px (16px e os formatos "pílula" ficaram como estavam).
+**Ao criar CSS novo, usar só esses valores.** O `Dash_Editável.html` ainda **não** foi
+normalizado (~58% na grade) — mudar ali altera a altura das linhas da planilha de edição,
+então foi deixado para uma segunda etapa, após validar o resultado na visualização.
+
+### 6.9 Kit Médico — filtros de período (04/12/2026)
+
+A aba **Kit Médico** (nos dois dashboards) tem uma barra de filtros igual à da aba
+Descarte de Insumos:
+
+- **Agrupar por:** *Por lote* (padrão), *Mensal*, *Trimestral* ou *Semestral*. Nos modos
+  agrupados, volume (planejado/produzido), PNP e desvios abertos são **somados** por
+  grupo; o % de descarte de cada insumo é **ponderado** (soma das unidades descartadas
+  ÷ soma do planejado do insumo no grupo), não a média dos %. Os títulos dos gráficos
+  mudam para "por mês / trimestre / semestre". A cor de alerta do PNP (>4h âmbar, >6h
+  vermelho) só vale em *Por lote*, pois somas não são comparáveis a esses limites.
+- **Período (De/Até, dia/mês/ano):** limita gráficos **e** a tabela "Lotes — Kit Médico".
+  Um lote entra se o seu período (`per`) encosta no intervalo (mesma regra do Descarte).
+  Sem mexer, o intervalo acompanha automaticamente do primeiro ao último lote; ao
+  alterar um seletor aparece o botão **Todo o período** para voltar ao automático.
+- O botão **⭳ CSV** dos gráficos exporta o que está na tela (já filtrado/agrupado); o
+  CSV da tabela de lotes continua exportando **todos** os lotes.
+- Código: funções `kit*` no final de `dashboard-core.js` (lógica pura, testada em
+  `tests/teste-kit-filtros.js`) + `buildKitCharts()` em cada HTML. **Ao publicar, suba
+  os 3 arquivos juntos** (`index.html`, `editar.html`, `dashboard-core.js`).
+
 ---
 
 ## 7. Como adicionar um novo tipo de insumo
 
-Hoje, os insumos rastreados na aba "Descarte de Insumos" vêm de uma lista fixa no
-código (`INSUMOS_META`, no `Dash_Editável.html`, próximo à função `buildDescarte`).
-Para adicionar um novo insumo:
+Hoje, os insumos rastreados na aba "Descarte de Insumos" (produto principal) e na aba
+"Kit Médico" vêm de listas fixas no código — `INSUMOS_META` e `KIT_INSUMOS_META`,
+respectivamente, presentes nos dois arquivos (`Dash_Editável.html` e
+`Dash_Visualização.html` — precisam ficar idênticas nos dois). Para adicionar um novo
+insumo:
 
-1. Localizar `INSUMOS_META` no arquivo editável.
-2. Adicionar uma nova entrada com `chave` (identificador interno, ex.: `novoInsumo`)
-   e `label` (nome mostrado na tela).
-3. Repetir a mesma entrada no `Dash_Visualização.html`, se ele também referenciar essa
-   lista para exibição.
-4. Nenhuma migração de banco é necessária — o campo entra dentro do `insumos` (jsonb)
+1. Localizar a lista certa (`INSUMOS_META` ou `KIT_INSUMOS_META`) nos dois arquivos.
+2. Adicionar uma nova entrada com `key` (identificador interno, ex.: `novoInsumo`),
+   `label` (nome mostrado na tela) e `prop` (proporção: `1` para "1 unidade do insumo
+   por unidade de produto", `1/20` para "1 a cada 20", etc.).
+3. **Opcional — faixa de referência (%):** acrescentar `refMin` e `refMax` (números,
+   em %) faz o gráfico desse insumo desenhar uma faixa sombreada de referência
+   (clicável na legenda, pra ligar/desligar) e mostrar o intervalo no texto acima do
+   gráfico. Sem esses dois campos, o gráfico aparece normalmente, só sem a faixa —
+   não é obrigatório preenchê-los. Valores atuais, pra referência:
+
+   | Insumo | Faixa (%) |
+   |---|---|
+   | Escalpe, Seringa | 0,01 – 0,05 |
+   | Curativo, Swab | 0,1 – 0,5 |
+   | Cartucho | 2 – 5 |
+   | Bula | 0,05 – 1,00 |
+4. Repetir a mesma entrada, idêntica, no outro arquivo (editável e visualização
+   mantêm cópias próprias dessas listas — não são compartilhadas via
+   `dashboard-core.js`, de propósito, porque cada aba tem sua própria tabela e layout).
+5. Nenhuma migração de banco é necessária — o campo entra dentro do `insumos` (jsonb)
    de cada lote automaticamente, e lotes antigos sem esse campo simplesmente não
    mostram dado pra ele (sem erro).
 
