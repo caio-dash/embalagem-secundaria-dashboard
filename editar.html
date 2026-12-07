@@ -1011,30 +1011,53 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="page-sub">Indicadores exclusivos do produto Kit Médico — controlados separadamente dos demais produtos</div>
   </div>
 
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px">
+    <span style="font-size:12px;color:var(--text2);font-weight:600">Agrupar por:</span>
+    <div id="kitGranSelector" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="lote-btn active" onclick="kitSetGranularidade('lote', this)">Por lote</button>
+      <button type="button" class="lote-btn" onclick="kitSetGranularidade('mensal', this)">Mensal</button>
+      <button type="button" class="lote-btn" onclick="kitSetGranularidade('trimestral', this)">Trimestral</button>
+      <button type="button" class="lote-btn" onclick="kitSetGranularidade('semestral', this)">Semestral</button>
+    </div>
+    <span style="font-size:12px;color:var(--text3);margin:0 8px">|</span>
+    <span style="font-size:12px;color:var(--text2);font-weight:600">Período:</span>
+    <span style="font-size:12px;color:var(--text3)">De:</span>
+    <select id="kitDeDia"  onchange="kitFiltroMudou()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px" aria-label="Dia inicial"></select>
+    <select id="kitDeMes"  onchange="kitFiltroMudou('de')" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px" aria-label="Mês inicial"></select>
+    <select id="kitDeAno"  onchange="kitFiltroMudou('de')" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:72px" aria-label="Ano inicial"></select>
+    <span style="font-size:12px;color:var(--text3);margin:0 4px">—</span>
+    <span style="font-size:12px;color:var(--text3)">Até:</span>
+    <select id="kitAteDia" onchange="kitFiltroMudou()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px" aria-label="Dia final"></select>
+    <select id="kitAteMes" onchange="kitFiltroMudou('ate')" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px" aria-label="Mês final"></select>
+    <select id="kitAteAno" onchange="kitFiltroMudou('ate')" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:72px" aria-label="Ano final"></select>
+    <button type="button" id="kitPeriodoReset" class="lote-btn" style="display:none" onclick="kitResetarPeriodo()">Todo o período</button>
+    <span id="kitPeriodoInfo" style="font-size:12px;color:var(--amber)"></span>
+  </div>
+
   <div class="chart-panel" style="margin-bottom:20px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-      <div class="chart-title">Volume Planejado × Produzido por lote</div>
+      <div class="chart-title" id="kitTitVol">Volume Planejado × Produzido por lote</div>
       <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_vol','kit_medico_volume')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
     </div>
-    <div class="chart-insight">Quantidade planejada vs. produzida de Kit Médico por lote</div>
+    <div class="chart-insight">Quantidade planejada vs. produzida de Kit Médico no período selecionado</div>
     <div class="chart-wrap" style="height:300px"><canvas id="chartKitVol"></canvas></div>
   </div>
 
   <div class="chart-row cols2">
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-        <div class="chart-title">PNP por lote</div>
+        <div class="chart-title" id="kitTitPnp">PNP por lote</div>
         <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_pnp','kit_medico_pnp')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
-      <div class="chart-insight">Paradas não planejadas registradas por lote (h)</div>
+      <div class="chart-insight">Paradas não planejadas registradas no período selecionado (h)</div>
       <div class="chart-wrap" style="height:300px"><canvas id="chartKitPNP"></canvas></div>
     </div>
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-        <div class="chart-title">Desvios abertos por lote</div>
+        <div class="chart-title" id="kitTitDesv">Desvios abertos por lote</div>
         <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_desvab','kit_medico_desvios')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
-      <div class="chart-insight">Quantidade de desvios abertos por lote</div>
+      <div class="chart-insight">Quantidade de desvios abertos no período selecionado</div>
       <div class="chart-wrap" style="height:300px"><canvas id="chartKitDesvAb"></canvas></div>
     </div>
   </div>
@@ -3203,11 +3226,20 @@ async function salvarKitLotesSupabase() {
 // Monta os gráficos exclusivos do Kit Médico — deliberadamente à parte dos gráficos
 // do produto principal (LOTES): nenhuma função ou dataset é compartilhado entre eles.
 function buildKitCharts() {
-  const ids = KIT_LOTES.map(l => l.id || '—');
-  const planData = KIT_LOTES.map(l => l.plan ?? null);
-  const prodData = KIT_LOTES.map(l => l.prod ?? null);
-  const pnpData = KIT_LOTES.map(l => l.pnp !== null && l.pnp !== undefined ? +l.pnp.toFixed(2) : null);
-  const desvAbData = KIT_LOTES.map(l => l.desvAb ?? 0);
+  // Filtros (agrupamento + período): helpers em dashboard-core.js (seção "KIT MÉDICO — filtros")
+  kitSincronizarFiltros();
+  const kitVisiveis = kitLotesFiltrados();                 // lotes dentro do período De/Até
+  const itens = kitAgruparLotes(kitVisiveis, kitGranularidade, KIT_INSUMOS_META);
+  const porLote = kitGranularidade === 'lote';
+  const rot = kitRotuloGran(kitGranularidade);
+  [['kitTitVol','Volume Planejado × Produzido '],['kitTitPnp','PNP '],['kitTitDesv','Desvios abertos ']].forEach(([id, txt]) => {
+    const el = document.getElementById(id); if (el) el.textContent = txt + rot;
+  });
+  const ids = itens.map(l => l.id || '—');
+  const planData = itens.map(l => l.plan ?? null);
+  const prodData = itens.map(l => l.prod ?? null);
+  const pnpData = itens.map(l => l.pnp !== null && l.pnp !== undefined ? +l.pnp.toFixed(2) : null);
+  const desvAbData = itens.map(l => l.desvAb ?? 0);
 
   setChart('kit_vol', 'chartKitVol', {
     type: 'bar',
@@ -3226,8 +3258,8 @@ function buildKitCharts() {
       {
         label: 'PNP (h)',
         data: pnpData,
-        backgroundColor: KIT_LOTES.map(l => (l.pnp||0) > 6 ? 'rgba(240,64,96,0.5)' : (l.pnp||0) > 4 ? 'rgba(245,166,35,0.5)' : 'rgba(79,142,247,0.35)'),
-        borderColor: KIT_LOTES.map(l => (l.pnp||0) > 6 ? clr.red : (l.pnp||0) > 4 ? clr.amber : clr.line1),
+        backgroundColor: itens.map(l => porLote && (l.pnp||0) > 6 ? 'rgba(240,64,96,0.5)' : porLote && (l.pnp||0) > 4 ? 'rgba(245,166,35,0.5)' : 'rgba(79,142,247,0.35)'),
+        borderColor: itens.map(l => porLote && (l.pnp||0) > 6 ? clr.red : porLote && (l.pnp||0) > 4 ? clr.amber : clr.line1),
         borderWidth: 1.5, order: 3
       },
       { type:'line', label:'Tendência', data: calcularTendencia(pnpData), borderColor: clr.purple, backgroundColor:'transparent', borderWidth:2.25, pointRadius:0, tension:0.35, fill:false, order:1, trendSummary:{unit:'h',decimals:1} },
@@ -3259,12 +3291,7 @@ function buildKitCharts() {
   if (container) {
     container.innerHTML = '';
     KIT_INSUMOS_META.forEach(ins => {
-      const pcts = KIT_LOTES.map(l => {
-        const qtd = l.insumos ? (l.insumos[ins.key] ?? null) : null;
-        if (!l.plan || qtd === null) return null;
-        const planejadoInsumo = l.plan * ins.prop;
-        return planejadoInsumo > 0 ? (qtd / planejadoInsumo * 100) : null;
-      });
+      const pcts = itens.map(l => kitPctInsumo(l, ins));
       const cores  = pcts.map(p => p===null?'rgba(100,100,120,0.3)': p>5?'rgba(239,68,68,0.5)':  p>1?'rgba(245,166,35,0.5)':  p>0?'rgba(79,142,247,0.5)':  'rgba(34,212,150,0.35)');
       const bordas = pcts.map(p => p===null?'#555':                  p>5?'#ef4444':               p>1?'#f5a623':               p>0?'#4f8ef7':               '#22d496');
       const tendencia = calcularTendencia(pcts);
@@ -3281,7 +3308,7 @@ function buildKitCharts() {
           <div class="chart-title">${ins.label}</div>
           <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_desc_${ins.key}','kit_medico_descarte_${ins.key}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
         </div>
-        <div class="chart-insight">% descartado em relação ao planejado · verde=0% · azul=&gt;0% · laranja=&gt;1% · vermelho=&gt;5%${faixaTxtKit}</div>
+        <div class="chart-insight">% descartado em relação ao planejado · verde=0% · azul=&gt;0% · laranja=&gt;1% · vermelho=&gt;5%${faixaTxtKit}${porLote ? '' : ' · % ponderado pelo planejado do período'}</div>
         <div class="chart-wrap" style="height:220px"><canvas id="${canvasId}"></canvas></div>`;
       container.appendChild(wrap);
 
@@ -3333,7 +3360,7 @@ function buildKitCharts() {
             },
             tooltip: { callbacks: { label: ctx => {
               if (ctx.dataset.label !== '% Descarte') return ctx.dataset.label + ': ' + (ctx.parsed.y!==null?ctx.parsed.y.toFixed(4)+'%':'—');
-              const l = KIT_LOTES[ctx.dataIndex];
+              const l = itens[ctx.dataIndex];
               const un = l && l.insumos ? (l.insumos[ins.key] ?? '—') : '—';
               return ctx.parsed.y!==null ? `${ctx.parsed.y.toFixed(4)}%  (${un} un. descartadas)` : 'Sem dados';
             }}},
@@ -3366,10 +3393,11 @@ function buildKitCharts() {
   // Tabela de lotes
   const tbody = document.getElementById('kitLotesTableBody');
   if (tbody) {
-    if (!KIT_LOTES.length) {
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text3);padding:24px">Nenhum lote de Kit Médico cadastrado ainda. Adicione um na aba "Editar Dados".</td></tr>';
+    if (!kitVisiveis.length) {
+      const msg = KIT_LOTES.length ? 'Nenhum lote de Kit Médico no período selecionado.' : 'Nenhum lote de Kit Médico cadastrado ainda. Adicione um na aba "Editar Dados".';
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text3);padding:24px">${msg}</td></tr>`;
     } else {
-      tbody.innerHTML = KIT_LOTES.map(l => `
+      tbody.innerHTML = kitVisiveis.map(l => `
         <tr>
           <td><strong>${l.id || '—'}</strong></td>
           <td style="color:${l.obs ? 'var(--text)' : 'var(--text3)'};font-style:${l.obs ? 'normal' : 'italic'}">${l.obs ? l.obs.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '—'}</td>
