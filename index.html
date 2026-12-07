@@ -51,13 +51,13 @@ body { background: var(--bg); color: var(--text); font-family: var(--font); min-
 
 /* NAV */
 nav { background: var(--bg2); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0; padding: 0; position: sticky; top: 0; z-index: 100; }
-.nav-logo { padding: 0 24px; font-size: 13px; font-weight: 600; color: var(--blue); border-right: 1px solid var(--border); height: 52px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.nav-logo { padding: 0 24px; font-size: 14px; font-weight: 600; color: var(--blue); border-right: 1px solid var(--border); height: 52px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .nav-logo span { color: var(--text2); font-weight: 400; }
-.nav-tabs { display: flex; gap: 2px; padding: 0 16px; overflow-x: auto; flex: 1; }
-.nav-tab { padding: 0 18px; height: 52px; display: flex; align-items: center; font-size: 12.5px; color: var(--text2); cursor: pointer; border-bottom: 2px solid transparent; transition: all .15s; white-space: nowrap; }
+.nav-tabs { display: flex; gap: 4px; padding: 0 16px; overflow-x: auto; flex: 1; }
+.nav-tab { padding: 0 16px; height: 52px; display: flex; align-items: center; font-size: 12px; color: var(--text2); cursor: pointer; border-bottom: 2px solid transparent; transition: all .15s; white-space: nowrap; }
 .nav-tab:hover { color: var(--text); }
 .nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
-.nav-badge { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; font-size: 11px; color: var(--text3); margin: 0 16px 0 auto; white-space: nowrap; }
+.nav-badge { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; font-size: 11px; color: var(--text3); margin: 0 16px 0 auto; white-space: nowrap; }
 
 /* MAIN */
 main { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
@@ -66,25 +66,25 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
 
 /* PAGE HEADER */
 .page-header { margin-bottom: 28px; }
-.page-title { font-size: 22px; font-weight: 600; color: var(--text); line-height: 1.2; }
-.page-sub { font-size: 13px; color: var(--text2); margin-top: 6px; }
+.page-title { font-size: 24px; font-weight: 600; color: var(--text); line-height: 1.2; }
+.page-sub { font-size: 14px; color: var(--text2); margin-top: 8px; }
 
 /* LOTE SELECT */
-.lote-selector { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
-.lote-btn { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 12px; color: var(--text2); cursor: pointer; transition: all .15s; }
+.lote-selector { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+.lote-btn { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; font-size: 12px; color: var(--text2); cursor: pointer; transition: all .15s; }
 .lote-btn:hover { border-color: var(--blue2); color: var(--text); }
 .lote-btn.active { background: var(--blue2); border-color: var(--blue); color: #fff; }
 
 /* CARDS GRID */
-.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
-.kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
 .kpi-label { font-size: 11px; color: var(--text3); letter-spacing: .6px; text-transform: uppercase; margin-bottom: 8px; }
 .kpi-value { font-size: 28px; font-weight: 600; color: var(--text); line-height: 1; }
 .kpi-value.good { color: var(--green); }
 .kpi-value.warn { color: var(--amber); }
 .kpi-value.bad { color: var(--red); }
-.kpi-sub { font-size: 12px; color: var(--text3); margin-top: 6px; }
-.kpi-delta { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-top: 6px; }
+.kpi-sub { font-size: 12px; color: var(--text3); margin-top: 8px; }
+.kpi-delta { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 4px 8px; border-radius: 4px; margin-top: 8px; }
 .kpi-delta.pos { background: rgba(34,212,150,0.12); color: var(--green); }
 .kpi-delta.neg { background: rgba(240,64,96,0.12); color: var(--red); }
 .kpi-delta.neu, .kpi-delta.neutral { background: rgba(138,148,176,0.12); color: var(--text2); }
@@ -95,33 +95,33 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
 .chart-row.cols3 { grid-template-columns: 2fr 1fr 1fr; }
 .chart-row.cols12 { grid-template-columns: 3fr 2fr; }
 .chart-panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-.chart-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.chart-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
 .chart-insight { font-size: 12px; color: var(--text3); margin-bottom: 16px; }
 .chart-wrap { position: relative; width: 100%; }
 
 /* OEE EQUIPMENT */
 .oee-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 20px; }
-.oee-equip { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
-.oee-equip-name { font-size: 11px; color: var(--text3); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .5px; }
-.oee-gauge { position: relative; width: 80px; height: 80px; margin: 0 auto 10px; }
+.oee-equip { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+.oee-equip-name { font-size: 11px; color: var(--text3); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+.oee-gauge { position: relative; width: 80px; height: 80px; margin: 0 auto 8px; }
 .oee-gauge svg { transform: rotate(-90deg); }
-.oee-gauge-val { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 15px; font-weight: 600; }
+.oee-gauge-val { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 16px; font-weight: 600; }
 
 /* TIMELINE */
 .timeline { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 20px; }
-.tl-item { flex-shrink: 0; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; cursor: pointer; transition: all .15s; }
+.tl-item { flex-shrink: 0; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 16px; cursor: pointer; transition: all .15s; }
 .tl-item:hover { border-color: var(--border2); }
 .tl-item.active { border-color: var(--blue); background: rgba(79,142,247,0.08); }
 .tl-label { font-size: 11px; color: var(--text2); }
-.tl-val { font-size: 13px; font-weight: 600; color: var(--text); margin-top: 2px; }
+.tl-val { font-size: 14px; font-weight: 600; color: var(--text); margin-top: 4px; }
 
 /* TABLE */
 .data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.data-table th { background: var(--bg3); color: var(--text2); font-weight: 500; text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
-.data-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--text); }
+.data-table th { background: var(--bg3); color: var(--text2); font-weight: 500; text-align: left; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+.data-table td { padding: 9px 16px; border-bottom: 1px solid var(--border); color: var(--text); }
 .data-table tr:last-child td { border-bottom: none; }
 .data-table tr:hover td { background: rgba(255,255,255,0.02); }
-.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 4px; font-size: 11px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 4px; font-size: 11px; }
 .badge.green { background: rgba(34,212,150,0.12); color: var(--green); }
 .badge.amber { background: rgba(245,166,35,0.12); color: var(--amber); }
 .badge.red { background: rgba(240,64,96,0.12); color: var(--red); }
@@ -142,8 +142,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
 .divider { height: 1px; background: var(--border); margin: 20px 0; }
 
 /* ═════════ SHEET / EDITABLE TABLE ═════════ */
-.sheet-toolbar { display:flex; align-items:center; gap:12px; margin-bottom:18px; flex-wrap:wrap; }
-.btn { border:none; border-radius:8px; padding:10px 18px; font-size:12.5px; font-weight:600; cursor:pointer; transition:all .15s; }
+.sheet-toolbar { display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+.btn { border:none; border-radius:8px; padding:8px 16px; font-size:12px; font-weight:600; cursor:pointer; transition:all .15s; }
 .btn-primary { background: var(--blue2); color:#fff; }
 .btn-primary:hover { background: var(--blue); }
 .btn-secondary { background: var(--card2); color: var(--text); border:1px solid var(--border2); }
@@ -152,7 +152,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
 
 .sheet-wrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background: var(--card); max-height: 560px; }
 .sheet-table { border-collapse:collapse; font-size:12px; min-width:1620px; width:100%; }
-.sheet-table th { background: var(--bg3); color: var(--text2); font-weight:500; text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); border-right:1px solid var(--border); white-space:nowrap; position:sticky; top:0; z-index:2; font-size:10.5px; letter-spacing:.3px; }
+.sheet-table th { background: var(--bg3); color: var(--text2); font-weight:500; text-align:left; padding:8px 8px; border-bottom:1px solid var(--border); border-right:1px solid var(--border); white-space:nowrap; position:sticky; top:0; z-index:2; font-size:11px; letter-spacing:.3px; }
 .sheet-table td { padding:0; border-bottom:1px solid var(--border); border-right:1px solid var(--border); }
 .sheet-table tr:last-child td { border-bottom:none; }
 .sheet-table tr:hover td { background: rgba(255,255,255,0.015); }
@@ -163,11 +163,11 @@ main { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
 .dias-row > td { background: rgba(34,212,150,0.03); border-top: 1px solid var(--border2); padding:0; }
 .ins-row.open { display:table-row; }
 .ins-row > td { background: rgba(79,142,247,0.04); border-top: 1px solid var(--border2); padding:0; }
-.ins-inner { padding:10px 12px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:flex-end; }
-.ins-field { display:flex; flex-direction:column; gap:3px; }
+.ins-inner { padding:8px 12px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:flex-end; }
+.ins-field { display:flex; flex-direction:column; gap:4px; }
 .ins-label { font-size:10px; color:var(--text3); white-space:nowrap; }
 .ins-field input { width:72px; text-align:right; }
-.ins-toggle { background:transparent; border:none; color:var(--text3); cursor:pointer; font-size:11px; padding:4px 6px; border-radius:4px; white-space:nowrap; }
+.ins-toggle { background:transparent; border:none; color:var(--text3); cursor:pointer; font-size:11px; padding:4px 8px; border-radius:4px; white-space:nowrap; }
 .ins-toggle:hover { color:var(--blue); background:rgba(79,142,247,0.1); }
 .cell { width:100%; min-width:62px; background:transparent; border:none; color:var(--text); font-size:12px; padding:8px 8px; font-family: inherit; }
 .cell:focus { outline:2px solid var(--blue); outline-offset:-2px; background: rgba(79,142,247,0.07); }
@@ -179,13 +179,13 @@ select.cell option { background: var(--bg3); color: var(--text); }
 .row-del:hover { background: rgba(240,64,96,0.14); }
 
 /* TOAST */
-.toast { position:fixed; bottom:24px; right:24px; background: var(--green2); color:#fff; padding:12px 22px; border-radius:8px; font-size:13px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.35); opacity:0; transform:translateY(12px); transition: all .25s ease; z-index:1000; pointer-events:none; display:flex; align-items:center; gap:8px; }
+.toast { position:fixed; bottom:24px; right:24px; background: var(--green2); color:#fff; padding:12px 24px; border-radius:8px; font-size:14px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,0.35); opacity:0; transform:translateY(12px); transition: all .25s ease; z-index:1000; pointer-events:none; display:flex; align-items:center; gap:8px; }
 .toast.show { opacity:1; transform:translateY(0); }
 
 /* SCROLL */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
 
 @media (max-width: 900px) {
   .chart-row.cols2, .chart-row.cols3, .chart-row.cols12 { grid-template-columns: 1fr; }
@@ -201,7 +201,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
   padding: 24px;
 }
 .chart-zoom-content {
-  background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
   width: 100%; max-width: 1100px; max-height: 90vh;
   display: flex; flex-direction: column; padding: 20px 24px;
 }
@@ -217,23 +217,23 @@ select.cell option { background: var(--bg3); color: var(--text); }
 .auth-card {
   background:var(--card);border:1px solid var(--border);
   border-radius:16px;padding:40px 36px;width:100%;max-width:380px;
-  display:flex;flex-direction:column;gap:18px;
+  display:flex;flex-direction:column;gap:16px;
 }
-.auth-logo { font-size:22px;font-weight:700;color:var(--text);text-align:center;letter-spacing:-0.5px; }
+.auth-logo { font-size:24px;font-weight:700;color:var(--text);text-align:center;letter-spacing:-0.5px; }
 .auth-logo span { color:var(--blue2); }
-.auth-sub { font-size:12px;color:var(--text3);text-align:center;margin-top:-10px; }
+.auth-sub { font-size:12px;color:var(--text3);text-align:center;margin-top:-8px; }
 .auth-label { font-size:11px;color:var(--text2);margin-bottom:4px;display:block; }
 .auth-input {
   width:100%;box-sizing:border-box;
   background:var(--bg3);border:1px solid var(--border2);
-  border-radius:8px;padding:10px 12px;
-  color:var(--text);font-size:13px;outline:none;
+  border-radius:8px;padding:8px 12px;
+  color:var(--text);font-size:14px;outline:none;
   transition:border .2s;
 }
 .auth-input:focus { border-color:var(--blue2); }
 .auth-btn {
   background:var(--blue2);color:#fff;border:none;
-  border-radius:8px;padding:11px;font-size:14px;font-weight:600;
+  border-radius:8px;padding:12px;font-size:14px;font-weight:600;
   cursor:pointer;transition:background .2s;
 }
 .auth-btn:hover { background:var(--blue); }
@@ -244,19 +244,19 @@ select.cell option { background: var(--bg3); color: var(--text); }
 #userBar {
   position:fixed;bottom:16px;right:16px;z-index:900;
   background:var(--card);border:1px solid var(--border);
-  border-radius:10px;padding:8px 14px;
-  display:flex;align-items:center;gap:10px;font-size:12px;
+  border-radius:12px;padding:8px 16px;
+  display:flex;align-items:center;gap:8px;font-size:12px;
 }
 #userBar.hidden { display:none; }
 #userEmail { color:var(--text2); }
 #syncStatus { color:var(--text3);font-size:11px; }
-#btnLogout { background:none;border:1px solid var(--border2);border-radius:6px;padding:4px 10px;color:var(--text2);cursor:pointer;font-size:11px; }
+#btnLogout { background:none;border:1px solid var(--border2);border-radius:8px;padding:4px 8px;color:var(--text2);cursor:pointer;font-size:11px; }
 #btnLogout:hover { color:#ef4444;border-color:#ef4444; }
 /* ─── SKELETON LOADING ─── mostrado por padrão, escondido quando os dados chegam */
 #skeletonOverlay {
   position: fixed; inset: 0; z-index: 99997;
   background: var(--bg);
-  display: flex; flex-direction: column; gap: 22px;
+  display: flex; flex-direction: column; gap: 24px;
   padding: 20px 32px 32px;
   box-sizing: border-box;
   transition: opacity .35s ease;
@@ -266,13 +266,13 @@ select.cell option { background: var(--bg3); color: var(--text); }
   background: linear-gradient(90deg, var(--card) 25%, var(--border2) 37%, var(--card) 63%);
   background-size: 400% 100%;
   animation: skel-shimmer 1.5s ease infinite;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 @keyframes skel-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
-.skel-nav { height: 48px; border-radius: 10px; }
+.skel-nav { height: 48px; border-radius: 12px; }
 .skel-tabs { height: 34px; width: 60%; max-width: 520px; border-radius: 8px; }
-.skel-titulo { height: 22px; width: 220px; border-radius: 6px; }
-.skel-linha-kpi { display: flex; gap: 14px; flex-wrap: wrap; }
+.skel-titulo { height: 22px; width: 220px; border-radius: 8px; }
+.skel-linha-kpi { display: flex; gap: 16px; flex-wrap: wrap; }
 .skel-kpi { height: 72px; flex: 1; min-width: 140px; }
 .skel-linha-charts { display: flex; gap: 16px; flex-wrap: wrap; flex: 1; min-height: 0; }
 .skel-chart { flex: 1; min-width: 280px; border-radius: 12px; }
@@ -312,7 +312,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
 
 <!-- ── BARRA DE USUÁRIO (canto inferior direito) ─────── -->
 <div id="userBar" class="hidden">
-  <span style="background:rgba(79,142,247,0.15);color:var(--line1);border:1px solid rgba(79,142,247,0.3);border-radius:6px;padding:3px 10px;font-size:11px">👁 Visualização</span>
+  <span style="background:rgba(79,142,247,0.15);color:var(--line1);border:1px solid rgba(79,142,247,0.3);border-radius:8px;padding:4px 8px;font-size:11px">👁 Visualização</span>
   <span id="syncStatus" style="font-size:11px;color:var(--text3)"></span>
 </div>
 
@@ -327,7 +327,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="nav-tab" onclick="showSection(&#39;comparativo&#39;, this)">Comparativo</div>
     <div class="nav-tab" onclick="showSection(&#39;periodo&#39;, this)">Visão por Período</div>
     <div class="nav-tab" onclick="showSection(&#39;oee&#39;, this)">OEE por Equipamento</div>
-    <div class="nav-tab" onclick="showSection(&#39;descarte&#39;, this)">Descarte de Insumos<span id="descPendenteBadge" style="display:none;margin-left:6px;background:#f5a623;color:#1a1a2e;font-size:10px;font-weight:700;border-radius:10px;padding:1px 7px"></span></div>
+    <div class="nav-tab" onclick="showSection(&#39;descarte&#39;, this)">Descarte de Insumos<span id="descPendenteBadge" style="display:none;margin-left:8px;background:#f5a623;color:#1a1a2e;font-size:10px;font-weight:700;border-radius:12px;padding:1px 8px"></span></div>
     <div class="nav-tab" onclick="showSection(&#39;kit&#39;, this)">Kit Médico</div>
     
   </div>
@@ -445,18 +445,18 @@ select.cell option { background: var(--bg3); color: var(--text); }
   </div>
 
   <!-- Filtros -->
-  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 16px">
     <span style="font-size:12px;color:var(--text2);font-weight:600">Concentração:</span>
-    <div id="compFiltroConc" style="display:flex;gap:6px;flex-wrap:wrap">
+    <div id="compFiltroConc" style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="lote-btn active" data-conc="all" onclick="compFiltroConcClick(this)">Todas</button>
       <button type="button" class="lote-btn" data-conc="250 UI" onclick="compFiltroConcClick(this)">250 UI</button>
       <button type="button" class="lote-btn" data-conc="500 UI" onclick="compFiltroConcClick(this)">500 UI</button>
       <button type="button" class="lote-btn" data-conc="1000 UI" onclick="compFiltroConcClick(this)">1000 UI</button>
       <button type="button" class="lote-btn" data-conc="1500 UI" onclick="compFiltroConcClick(this)">1500 UI</button>
     </div>
-    <span style="font-size:12px;color:var(--text3);margin:0 6px">|</span>
+    <span style="font-size:12px;color:var(--text3);margin:0 8px">|</span>
     <span style="font-size:12px;color:var(--text2);font-weight:600">Agrupar por:</span>
-    <div id="compGranSelector" style="display:flex;gap:6px;flex-wrap:wrap">
+    <div id="compGranSelector" style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="lote-btn active" onclick="setCompGranularidade('lote', this)">Por lote</button>
       <button type="button" class="lote-btn" onclick="setCompGranularidade('mensal', this)">Mensal</button>
       <button type="button" class="lote-btn" onclick="setCompGranularidade('trimestral', this)">Trimestral</button>
@@ -464,17 +464,17 @@ select.cell option { background: var(--bg3); color: var(--text); }
     </div>
   </div>
 
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 16px">
     <span style="font-size:12px;color:var(--text2);font-weight:600">Período:</span>
     <span style="font-size:12px;color:var(--text3)">De:</span>
-    <select id="compDeDia"  onchange="buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:56px"></select>
-    <select id="compDeMes"  onchange="compCustomMesChange('de');buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px"></select>
-    <select id="compDeAno"  onchange="buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:70px"></select>
+    <select id="compDeDia"  onchange="buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px"></select>
+    <select id="compDeMes"  onchange="compCustomMesChange('de');buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px"></select>
+    <select id="compDeAno"  onchange="buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:70px"></select>
     <span style="font-size:12px;color:var(--text3);margin:0 4px">—</span>
     <span style="font-size:12px;color:var(--text3)">Até:</span>
-    <select id="compAteDia" onchange="buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:56px"></select>
-    <select id="compAteMes" onchange="compCustomMesChange('ate');buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px"></select>
-    <select id="compAteAno" onchange="buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:70px"></select>
+    <select id="compAteDia" onchange="buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px"></select>
+    <select id="compAteMes" onchange="compCustomMesChange('ate');buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px"></select>
+    <select id="compAteAno" onchange="buildComparativo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:70px"></select>
   </div>
 
   <div class="summary-box">
@@ -492,7 +492,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
       <div class="chart-title" id="progressoAnualTituloAno">Progresso acumulado de lotes — 2026</div>
       <div id="progressoBadges" style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto"></div>
-      <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('progressoAnual','progresso_acumulado_anual')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+      <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('progressoAnual','progresso_acumulado_anual')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
     </div>
     <div class="chart-insight" id="progressoInsight"></div>
     <div class="chart-wrap" style="height:300px"><canvas id="chartProgressoAnual"></canvas></div>
@@ -502,7 +502,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title" id="compVolTitle">Volume produzido por lote</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarComparativoCSV('vol')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarComparativoCSV('vol')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Planejado × Realizado por lote</div>
       <div class="chart-wrap" style="height:320px"><canvas id="chartCompVol" role="img" aria-label="Volume planejado versus produzido por lote" style="box-sizing: border-box; display: block; height: 320px; width: 626px;" width="626" height="320"></canvas></div>
@@ -510,7 +510,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title" id="compDescTitle">Descarte por lote (unidades)</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarComparativoCSV('desc')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarComparativoCSV('desc')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Unidades descartadas em cada lote</div>
       <div class="chart-wrap" style="height:320px"><canvas id="chartCompDesc" role="img" aria-label="Unidades descartadas por lote" style="box-sizing: border-box; display: block; height: 320px; width: 626px;" width="626" height="320"></canvas></div>
@@ -521,7 +521,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title" id="compTempoTitle">Tempo real Etapa 4 Ajustada por lote (h)</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarComparativoCSV('tempo')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarComparativoCSV('tempo')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Tempo estimado vs. tempo real ajustado por lote</div>
       <div class="chart-wrap" style="height:280px"><canvas id="chartCompTempo" role="img" aria-label="Tempo real da etapa 4 ajustada por lote" style="box-sizing: border-box; display: block; height: 280px; width: 626px;" width="626" height="280"></canvas></div>
@@ -529,7 +529,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title" id="compPNPTitle">Paradas não planejadas registradas (h)</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarComparativoCSV('pnp')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarComparativoCSV('pnp')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Disponível apenas para lotes com PNP preenchido</div>
       <div class="chart-wrap" style="height:280px"><canvas id="chartCompPNP" role="img" aria-label="Paradas não planejadas por lote" style="box-sizing: border-box; display: block; height: 280px; width: 626px;" width="626" height="280"></canvas></div>
@@ -539,7 +539,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
   <div class="chart-panel" style="margin-bottom:20px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
       <div class="chart-title" id="compDesvAbTitle">Desvios abertos por lote</div>
-      <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('compDesvAb','comparativo_desvios_abertos')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+      <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('compDesvAb','comparativo_desvios_abertos')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
     </div>
     <div class="chart-insight">Quantidade de desvios de qualidade abertos por lote</div>
     <div class="chart-wrap" style="height:260px"><canvas id="chartCompDesvAb" role="img" aria-label="Desvios abertos por lote" style="box-sizing: border-box; display: block; height: 260px; width: 626px;" width="626" height="260"></canvas></div>
@@ -750,16 +750,16 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <button type="button" class="lote-btn" onclick="setTipoPeriodo('personalizado', this)">Personalizado</button>
   </div>
 
-  <div id="periodoCustomRange" style="display:none;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px">
+  <div id="periodoCustomRange" style="display:none;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 16px">
     <span style="font-size:12px;color:var(--text2);font-weight:600">De:</span>
-    <select id="cDeDia"  onchange="buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:56px"></select>
-    <select id="cDeMes"  onchange="customMesChange('de');buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px"></select>
-    <select id="cDeAno"  onchange="buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:70px"></select>
+    <select id="cDeDia"  onchange="buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px"></select>
+    <select id="cDeMes"  onchange="customMesChange('de');buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px"></select>
+    <select id="cDeAno"  onchange="buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:70px"></select>
     <span style="font-size:12px;color:var(--text3);margin:0 4px">—</span>
     <span style="font-size:12px;color:var(--text2);font-weight:600">Até:</span>
-    <select id="cAteDia" onchange="buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:56px"></select>
-    <select id="cAteMes" onchange="customMesChange('ate');buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px"></select>
-    <select id="cAteAno" onchange="buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:70px"></select>
+    <select id="cAteDia" onchange="buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px"></select>
+    <select id="cAteMes" onchange="customMesChange('ate');buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px"></select>
+    <select id="cAteAno" onchange="buildVisaoPeriodo()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:70px"></select>
   </div>
 
   <div class="kpi-grid" id="kpiPeriodo"></div>
@@ -768,7 +768,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">Volume: Planejado vs. Produzido</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('periodoVol','periodo_volume')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('periodoVol','periodo_volume')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Aderência ao plano por período selecionado</div>
       <div class="chart-wrap" style="height:280px"><canvas id="chartPeriodoVol"></canvas></div>
@@ -776,7 +776,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">Índice de descarte (%)</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('periodoDesc','periodo_descarte')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('periodoDesc','periodo_descarte')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Percentual de descarte em relação ao planejado</div>
       <div class="chart-wrap" style="height:280px"><canvas id="chartPeriodoDesc"></canvas></div>
@@ -787,7 +787,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">Tempo médio — Etapa 4 Ajustada (h)</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('periodoTempo','periodo_tempo')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('periodoTempo','periodo_tempo')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Comparação entre tempo estimado e tempo real ajustado</div>
       <div class="chart-wrap" style="height:260px"><canvas id="chartPeriodoTempo"></canvas></div>
@@ -795,7 +795,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">OEE médio (equipamentos com dados)</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('periodoOEE','periodo_oee')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('periodoOEE','periodo_oee')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Meta de 85% indicada pela linha pontilhada</div>
       <div class="chart-wrap" style="height:260px"><canvas id="chartPeriodoOEE"></canvas></div>
@@ -878,11 +878,11 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">Evolução do OEE por lote — todos os equipamentos</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('oeeEvol','oee_evolucao')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('oeeEvol','oee_evolucao')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Linha pontilhada indica a meta de 85%</div>
       <div class="chart-wrap" style="height:340px"><canvas id="chartOEEEvolucao" role="img" aria-label="Evolução do OEE por lote para todos os equipamentos" style="box-sizing: border-box; display: block; height: 340px; width: 1310px;" width="1310" height="340"></canvas></div>
-      <div style="margin-top:12px;padding:10px 14px;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.3);border-radius:8px;font-size:12px;line-height:1.6;color:var(--text2)">
+      <div style="margin-top:12px;padding:8px 16px;background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.3);border-radius:8px;font-size:12px;line-height:1.6;color:var(--text2)">
         📊 <strong style="color:var(--text)">Referências de mercado:</strong>
         a faixa destacada em laranja (<strong>60%–70%</strong>) representa a <strong>média de OEE das indústrias farmacêuticas no Brasil</strong>.
         A meta de <strong>85%</strong> (linha tracejada verde) corresponde ao patamar do <strong>top 10% das farmacêuticas a nível mundial</strong>.
@@ -904,30 +904,53 @@ select.cell option { background: var(--bg3); color: var(--text); }
     <div class="page-sub">Indicadores exclusivos do produto Kit Médico — controlados separadamente dos demais produtos</div>
   </div>
 
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px">
+    <span style="font-size:12px;color:var(--text2);font-weight:600">Agrupar por:</span>
+    <div id="kitGranSelector" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="lote-btn active" onclick="kitSetGranularidade('lote', this)">Por lote</button>
+      <button type="button" class="lote-btn" onclick="kitSetGranularidade('mensal', this)">Mensal</button>
+      <button type="button" class="lote-btn" onclick="kitSetGranularidade('trimestral', this)">Trimestral</button>
+      <button type="button" class="lote-btn" onclick="kitSetGranularidade('semestral', this)">Semestral</button>
+    </div>
+    <span style="font-size:12px;color:var(--text3);margin:0 8px">|</span>
+    <span style="font-size:12px;color:var(--text2);font-weight:600">Período:</span>
+    <span style="font-size:12px;color:var(--text3)">De:</span>
+    <select id="kitDeDia"  onchange="kitFiltroMudou()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px" aria-label="Dia inicial"></select>
+    <select id="kitDeMes"  onchange="kitFiltroMudou('de')" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px" aria-label="Mês inicial"></select>
+    <select id="kitDeAno"  onchange="kitFiltroMudou('de')" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:72px" aria-label="Ano inicial"></select>
+    <span style="font-size:12px;color:var(--text3);margin:0 4px">—</span>
+    <span style="font-size:12px;color:var(--text3)">Até:</span>
+    <select id="kitAteDia" onchange="kitFiltroMudou()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px" aria-label="Dia final"></select>
+    <select id="kitAteMes" onchange="kitFiltroMudou('ate')" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px" aria-label="Mês final"></select>
+    <select id="kitAteAno" onchange="kitFiltroMudou('ate')" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:72px" aria-label="Ano final"></select>
+    <button type="button" id="kitPeriodoReset" class="lote-btn" style="display:none" onclick="kitResetarPeriodo()">Todo o período</button>
+    <span id="kitPeriodoInfo" style="font-size:12px;color:var(--amber)"></span>
+  </div>
+
   <div class="chart-panel" style="margin-bottom:20px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-      <div class="chart-title">Volume Planejado × Produzido por lote</div>
-      <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_vol','kit_medico_volume')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+      <div class="chart-title" id="kitTitVol">Volume Planejado × Produzido por lote</div>
+      <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_vol','kit_medico_volume')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
     </div>
-    <div class="chart-insight">Quantidade planejada vs. produzida de Kit Médico por lote</div>
+    <div class="chart-insight">Quantidade planejada vs. produzida de Kit Médico no período selecionado</div>
     <div class="chart-wrap" style="height:300px"><canvas id="chartKitVol"></canvas></div>
   </div>
 
   <div class="chart-row cols2">
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-        <div class="chart-title">PNP por lote</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_pnp','kit_medico_pnp')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <div class="chart-title" id="kitTitPnp">PNP por lote</div>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_pnp','kit_medico_pnp')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
-      <div class="chart-insight">Paradas não planejadas registradas por lote (h)</div>
+      <div class="chart-insight">Paradas não planejadas registradas no período selecionado (h)</div>
       <div class="chart-wrap" style="height:300px"><canvas id="chartKitPNP"></canvas></div>
     </div>
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-        <div class="chart-title">Desvios abertos por lote</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_desvab','kit_medico_desvios')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <div class="chart-title" id="kitTitDesv">Desvios abertos por lote</div>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_desvab','kit_medico_desvios')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
-      <div class="chart-insight">Quantidade de desvios abertos por lote</div>
+      <div class="chart-insight">Quantidade de desvios abertos no período selecionado</div>
       <div class="chart-wrap" style="height:300px"><canvas id="chartKitDesvAb"></canvas></div>
     </div>
   </div>
@@ -941,7 +964,7 @@ select.cell option { background: var(--bg3); color: var(--text); }
   <div class="chart-panel" style="margin-top:20px">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
       <div class="chart-title">Lotes — Kit Médico</div>
-      <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarKitLotesCSV()" title="Exportar esta tabela em CSV">⭳ CSV</button>
+      <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarKitLotesCSV()" title="Exportar esta tabela em CSV">⭳ CSV</button>
     </div>
     <div style="overflow-x:auto">
       <table class="data-table" id="kitLotesTable">
@@ -962,18 +985,18 @@ select.cell option { background: var(--bg3); color: var(--text); }
   <div id="descAlertas" style="margin-bottom:16px"></div>
 
   <!-- Filtros -->
-  <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 16px">
     <span style="font-size:12px;color:var(--text2);font-weight:600">Concentração:</span>
-    <div id="descFiltroConc" style="display:flex;gap:6px;flex-wrap:wrap">
+    <div id="descFiltroConc" style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="lote-btn active" data-conc="all" onclick="descFiltroClick(this)">Todas</button>
       <button type="button" class="lote-btn" data-conc="250 UI" onclick="descFiltroClick(this)">250 UI</button>
       <button type="button" class="lote-btn" data-conc="500 UI" onclick="descFiltroClick(this)">500 UI</button>
       <button type="button" class="lote-btn" data-conc="1000 UI" onclick="descFiltroClick(this)">1000 UI</button>
       <button type="button" class="lote-btn" data-conc="1500 UI" onclick="descFiltroClick(this)">1500 UI</button>
     </div>
-    <span style="font-size:12px;color:var(--text3);margin:0 6px">|</span>
+    <span style="font-size:12px;color:var(--text3);margin:0 8px">|</span>
     <span style="font-size:12px;color:var(--text2);font-weight:600">Agrupar por:</span>
-    <div id="descGranSelector" style="display:flex;gap:6px;flex-wrap:wrap">
+    <div id="descGranSelector" style="display:flex;gap:8px;flex-wrap:wrap">
       <button type="button" class="lote-btn active" onclick="setDescGranularidade('lote', this)">Por lote</button>
       <button type="button" class="lote-btn" onclick="setDescGranularidade('mensal', this)">Mensal</button>
       <button type="button" class="lote-btn" onclick="setDescGranularidade('trimestral', this)">Trimestral</button>
@@ -981,17 +1004,17 @@ select.cell option { background: var(--bg3); color: var(--text); }
     </div>
   </div>
 
-  <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px">
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 16px">
     <span style="font-size:12px;color:var(--text2);font-weight:600">Período:</span>
     <span style="font-size:12px;color:var(--text3)">De:</span>
-    <select id="descDeDia"  onchange="buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:56px"></select>
-    <select id="descDeMes"  onchange="descCustomMesChange('de');buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px"></select>
-    <select id="descDeAno"  onchange="buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:70px"></select>
+    <select id="descDeDia"  onchange="buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px"></select>
+    <select id="descDeMes"  onchange="descCustomMesChange('de');buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px"></select>
+    <select id="descDeAno"  onchange="buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:70px"></select>
     <span style="font-size:12px;color:var(--text3);margin:0 4px">—</span>
     <span style="font-size:12px;color:var(--text3)">Até:</span>
-    <select id="descAteDia" onchange="buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:56px"></select>
-    <select id="descAteMes" onchange="descCustomMesChange('ate');buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px"></select>
-    <select id="descAteAno" onchange="buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:6px 8px;font-size:12px;width:70px"></select>
+    <select id="descAteDia" onchange="buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:56px"></select>
+    <select id="descAteMes" onchange="descCustomMesChange('ate');buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px"></select>
+    <select id="descAteAno" onchange="buildDescarte()" style="background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:8px 8px;font-size:12px;width:70px"></select>
   </div>
 
   <!-- Gráficos por insumo -->
@@ -1195,8 +1218,8 @@ function renderLote(l) {
   </div>
 
   <div class="chart-panel" style="margin-bottom:20px;border-color:var(--border2)">
-    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:12px;color:var(--text2);font-weight:600">📝 Observações</div>
-    <div style="font-size:13px;color:${l.obs ? 'var(--text)' : 'var(--text3)'};white-space:pre-wrap">${l.obs ? l.obs.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : 'Nenhuma observação registrada para este lote.'}</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--text2);font-weight:600">📝 Observações</div>
+    <div style="font-size:14px;color:${l.obs ? 'var(--text)' : 'var(--text3)'};white-space:pre-wrap">${l.obs ? l.obs.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : 'Nenhuma observação registrada para este lote.'}</div>
   </div>
 
   ${oee ? `<div class="oee-grid" style="grid-template-columns:repeat(5,1fr);margin-bottom:20px">
@@ -1213,13 +1236,13 @@ function renderLote(l) {
         <div class="oee-gauge-val" style="color:${oeeColor(v)}">${Math.round(v*100)}%</div>
       </div>
     </div>`).join('')}
-  </div>` : `<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:20px;color:var(--text3);font-size:13px">OEE não disponível para este lote. Preencha os campos de OEE na aba "Editar Dados" para habilitar.</div>`}
+  </div>` : `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:20px;color:var(--text3);font-size:14px">OEE não disponível para este lote. Preencha os campos de OEE na aba "Editar Dados" para habilitar.</div>`}
 
   <div class="chart-row cols2">
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">Volume diário — Planejado vs. Produzido</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('lote_vol','volume_diario_${l.id}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('lote_vol','volume_diario_${l.id}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Período: ${l.per || '—'} · ${l.dias} dias de produção</div>
       <div class="chart-wrap" style="height:240px"><canvas id="loteVol"></canvas></div>
@@ -1227,7 +1250,7 @@ function renderLote(l) {
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">Tempo diário — Estimado vs. Real (h)</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('lote_tempo','tempo_diario_${l.id}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('lote_tempo','tempo_diario_${l.id}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Atraso acumulado total: ${fH((l.diarios||[]).reduce((a,d)=>a+(d.tR-d.tE)*24,0))}</div>
       <div class="chart-wrap" style="height:240px"><canvas id="loteTempo"></canvas></div>
@@ -1237,7 +1260,7 @@ function renderLote(l) {
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">Efetivo diário — Ajustado vs. Real</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('lote_efetivo','efetivo_diario_${l.id}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('lote_efetivo','efetivo_diario_${l.id}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Efetivo previsto (descontadas ausências) × operadores presentes</div>
       <div class="chart-wrap" style="height:220px"><canvas id="loteEfetivo"></canvas></div>
@@ -1245,7 +1268,7 @@ function renderLote(l) {
     <div class="chart-panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">Progresso acumulado do lote (%)</div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('lote_acum','progresso_acumulado_${l.id}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('lote_acum','progresso_acumulado_${l.id}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">Evolução percentual da produção ao longo dos dias</div>
       <div class="chart-wrap" style="height:220px"><canvas id="loteAcum"></canvas></div>
@@ -1841,7 +1864,7 @@ function sheetRow(l, idx) {
 
   const insFields = INSUMOS_META.map(ins_ => `
     <div class="ins-field">
-      <span class="ins-label">${ins_.label} <span style="color:var(--text3);font-size:9px">${ins_.prop===1?'1:1':'1:20'}</span></span>
+      <span class="ins-label">${ins_.label} <span style="color:var(--text3);font-size:10px">${ins_.prop===1?'1:1':'1:20'}</span></span>
       <input type="number" class="cell num f-ins-${ins_.key}" value="${ins[ins_.key] ?? ''}" placeholder="—" style="min-width:0">
     </div>`).join('');
 
@@ -1853,7 +1876,7 @@ function sheetRow(l, idx) {
       <div class="ins-inner">
         <div class="ins-field">
           <span class="ins-label">Concentração</span>
-          <select class="cell f-conc" style="min-width:90px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:6px 8px;font-size:12px">
+          <select class="cell f-conc" style="min-width:90px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 8px;font-size:12px">
             <option value="">—</option>
             ${concOpts}
           </select>
@@ -1881,24 +1904,24 @@ function sheetRow(l, idx) {
   trDias.innerHTML = `
     <td colspan="${COLS}">
       <div class="dias-inner" id="${uid}_dias_inner" style="padding:12px 16px">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
           <span style="font-size:11px;font-weight:600;color:var(--text2)">Dados por dia / turno</span>
           <span style="font-size:10px;color:var(--text3)">Planejado e Produzido em un. · Tempos em horas decimais</span>
-          <button onclick="addDiaRow('${uid}_dias_tbody')" style="margin-left:auto;background:rgba(34,212,150,0.15);border:1px solid rgba(34,212,150,0.3);color:var(--green2);border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer">+ Linha</button>
+          <button onclick="addDiaRow('${uid}_dias_tbody')" style="margin-left:auto;background:rgba(34,212,150,0.15);border:1px solid rgba(34,212,150,0.3);color:var(--green2);border-radius:8px;padding:4px 8px;font-size:11px;cursor:pointer">+ Linha</button>
         </div>
         <div style="overflow-x:auto">
           <table style="width:100%;border-collapse:collapse;font-size:11px">
             <thead><tr style="color:var(--text3)">
-              <th style="padding:4px 6px;text-align:left;white-space:nowrap">Dia/Turno</th>
-              <th style="padding:4px 6px;text-align:right">Planejado</th>
-              <th style="padding:4px 6px;text-align:right">Produzido</th>
-              <th style="padding:4px 6px;text-align:right">Descarte</th>
-              <th style="padding:4px 6px;text-align:right">T.Est (h)</th>
-              <th style="padding:4px 6px;text-align:right">T.Real (h)</th>
-              <th style="padding:4px 6px;text-align:right">Ef.Prev</th>
-              <th style="padding:4px 6px;text-align:right">Aus.P</th>
-              <th style="padding:4px 6px;text-align:right">Ef.Real</th>
-              <th style="padding:4px 6px"></th>
+              <th style="padding:4px 8px;text-align:left;white-space:nowrap">Dia/Turno</th>
+              <th style="padding:4px 8px;text-align:right">Planejado</th>
+              <th style="padding:4px 8px;text-align:right">Produzido</th>
+              <th style="padding:4px 8px;text-align:right">Descarte</th>
+              <th style="padding:4px 8px;text-align:right">T.Est (h)</th>
+              <th style="padding:4px 8px;text-align:right">T.Real (h)</th>
+              <th style="padding:4px 8px;text-align:right">Ef.Prev</th>
+              <th style="padding:4px 8px;text-align:right">Aus.P</th>
+              <th style="padding:4px 8px;text-align:right">Ef.Real</th>
+              <th style="padding:4px 8px"></th>
             </tr></thead>
             <tbody id="${uid}_dias_tbody"></tbody>
           </table>
@@ -2199,10 +2222,10 @@ function renderDescAlertas(violacoes) {
   if (violacoes.length) {
     const porInsumo = {};
     violacoes.forEach(v => { (porInsumo[v.insumo] = porInsumo[v.insumo] || []).push(v); });
-    html += `<div id="descAlertasFaixaBox" style="background:rgba(239,68,68,0.10);border:1px solid rgba(239,68,68,0.4);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:6px">
-      <div style="display:flex;align-items:center;gap:10px;cursor:pointer" onclick="toggleAlertasFaixa()">
+    html += `<div id="descAlertasFaixaBox" style="background:rgba(239,68,68,0.10);border:1px solid rgba(239,68,68,0.4);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;align-items:center;gap:8px;cursor:pointer" onclick="toggleAlertasFaixa()">
         <span style="font-size:16px">🔴</span>
-        <span style="font-size:13px;color:var(--text);flex:1"><strong>${violacoes.length} ponto${violacoes.length > 1 ? 's' : ''}</strong> acima da faixa de referência (na visualização atual):</span>
+        <span style="font-size:14px;color:var(--text);flex:1"><strong>${violacoes.length} ponto${violacoes.length > 1 ? 's' : ''}</strong> acima da faixa de referência (na visualização atual):</span>
         <span id="descAlertasFaixaToggleIcone" style="font-size:11px;color:var(--text3)">▲ ocultar</span>
       </div>
       <div id="descAlertasFaixaConteudo" style="display:flex;flex-direction:column;gap:4px;padding-left:26px">
@@ -2319,7 +2342,7 @@ function buildDescarte() {
     wrap.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div class="chart-title">${ins.label} <span style="font-size:10px;color:var(--text3);font-weight:400">(proporção ${ins.prop===1?'1:1':'1:20'})</span></div>
-        <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarDescarteCSV('${ins.key}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+        <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarDescarteCSV('${ins.key}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
       </div>
       <div class="chart-insight">% descartado em relação ao planejado · verde=0% · azul=&gt;0% · laranja=&gt;1% · vermelho=&gt;5%${faixaTxt}</div>
       <div class="chart-wrap" style="height:220px"><canvas id="${canvasId}"></canvas></div>`;
@@ -2464,11 +2487,20 @@ async function carregarKitLotesSupabase() {
 // Monta os gráficos exclusivos do Kit Médico — deliberadamente à parte dos gráficos
 // do produto principal (LOTES): nenhuma função ou dataset é compartilhado entre eles.
 function buildKitCharts() {
-  const ids = KIT_LOTES.map(l => l.id || '—');
-  const planData = KIT_LOTES.map(l => l.plan ?? null);
-  const prodData = KIT_LOTES.map(l => l.prod ?? null);
-  const pnpData = KIT_LOTES.map(l => l.pnp !== null && l.pnp !== undefined ? +l.pnp.toFixed(2) : null);
-  const desvAbData = KIT_LOTES.map(l => l.desvAb ?? 0);
+  // Filtros (agrupamento + período): helpers em dashboard-core.js (seção "KIT MÉDICO — filtros")
+  kitSincronizarFiltros();
+  const kitVisiveis = kitLotesFiltrados();                 // lotes dentro do período De/Até
+  const itens = kitAgruparLotes(kitVisiveis, kitGranularidade, KIT_INSUMOS_META);
+  const porLote = kitGranularidade === 'lote';
+  const rot = kitRotuloGran(kitGranularidade);
+  [['kitTitVol','Volume Planejado × Produzido '],['kitTitPnp','PNP '],['kitTitDesv','Desvios abertos ']].forEach(([id, txt]) => {
+    const el = document.getElementById(id); if (el) el.textContent = txt + rot;
+  });
+  const ids = itens.map(l => l.id || '—');
+  const planData = itens.map(l => l.plan ?? null);
+  const prodData = itens.map(l => l.prod ?? null);
+  const pnpData = itens.map(l => l.pnp !== null && l.pnp !== undefined ? +l.pnp.toFixed(2) : null);
+  const desvAbData = itens.map(l => l.desvAb ?? 0);
 
   setChart('kit_vol', 'chartKitVol', {
     type: 'bar',
@@ -2487,8 +2519,8 @@ function buildKitCharts() {
       {
         label: 'PNP (h)',
         data: pnpData,
-        backgroundColor: KIT_LOTES.map(l => (l.pnp||0) > 6 ? 'rgba(240,64,96,0.5)' : (l.pnp||0) > 4 ? 'rgba(245,166,35,0.5)' : 'rgba(79,142,247,0.35)'),
-        borderColor: KIT_LOTES.map(l => (l.pnp||0) > 6 ? clr.red : (l.pnp||0) > 4 ? clr.amber : clr.line1),
+        backgroundColor: itens.map(l => porLote && (l.pnp||0) > 6 ? 'rgba(240,64,96,0.5)' : porLote && (l.pnp||0) > 4 ? 'rgba(245,166,35,0.5)' : 'rgba(79,142,247,0.35)'),
+        borderColor: itens.map(l => porLote && (l.pnp||0) > 6 ? clr.red : porLote && (l.pnp||0) > 4 ? clr.amber : clr.line1),
         borderWidth: 1.5, order: 3
       },
       { type:'line', label:'Tendência', data: calcularTendencia(pnpData), borderColor: clr.purple, backgroundColor:'transparent', borderWidth:2.25, pointRadius:0, tension:0.35, fill:false, order:1, trendSummary:{unit:'h',decimals:1} },
@@ -2520,12 +2552,7 @@ function buildKitCharts() {
   if (container) {
     container.innerHTML = '';
     KIT_INSUMOS_META.forEach(ins => {
-      const pcts = KIT_LOTES.map(l => {
-        const qtd = l.insumos ? (l.insumos[ins.key] ?? null) : null;
-        if (!l.plan || qtd === null) return null;
-        const planejadoInsumo = l.plan * ins.prop;
-        return planejadoInsumo > 0 ? (qtd / planejadoInsumo * 100) : null;
-      });
+      const pcts = itens.map(l => kitPctInsumo(l, ins));
       const cores  = pcts.map(p => p===null?'rgba(100,100,120,0.3)': p>5?'rgba(239,68,68,0.5)':  p>1?'rgba(245,166,35,0.5)':  p>0?'rgba(79,142,247,0.5)':  'rgba(34,212,150,0.35)');
       const bordas = pcts.map(p => p===null?'#555':                  p>5?'#ef4444':               p>1?'#f5a623':               p>0?'#4f8ef7':               '#22d496');
       const tendencia = calcularTendencia(pcts);
@@ -2540,9 +2567,9 @@ function buildKitCharts() {
       wrap.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
           <div class="chart-title">${ins.label}</div>
-          <button type="button" class="lote-btn" style="padding:4px 10px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_desc_${ins.key}','kit_medico_descarte_${ins.key}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
+          <button type="button" class="lote-btn" style="padding:4px 8px;font-size:11px;white-space:nowrap" onclick="exportarChartCSV('kit_desc_${ins.key}','kit_medico_descarte_${ins.key}')" title="Exportar dados deste gráfico em CSV">⭳ CSV</button>
         </div>
-        <div class="chart-insight">% descartado em relação ao planejado · verde=0% · azul=&gt;0% · laranja=&gt;1% · vermelho=&gt;5%${faixaTxtKit}</div>
+        <div class="chart-insight">% descartado em relação ao planejado · verde=0% · azul=&gt;0% · laranja=&gt;1% · vermelho=&gt;5%${faixaTxtKit}${porLote ? '' : ' · % ponderado pelo planejado do período'}</div>
         <div class="chart-wrap" style="height:220px"><canvas id="${canvasId}"></canvas></div>`;
       container.appendChild(wrap);
 
@@ -2591,7 +2618,7 @@ function buildKitCharts() {
             },
             tooltip: { callbacks: { label: ctx => {
               if (ctx.dataset.label !== '% Descarte') return ctx.dataset.label + ': ' + (ctx.parsed.y!==null?ctx.parsed.y.toFixed(4)+'%':'—');
-              const l = KIT_LOTES[ctx.dataIndex];
+              const l = itens[ctx.dataIndex];
               const un = l && l.insumos ? (l.insumos[ins.key] ?? '—') : '—';
               return ctx.parsed.y!==null ? `${ctx.parsed.y.toFixed(4)}%  (${un} un. descartadas)` : 'Sem dados';
             }}},
@@ -2621,10 +2648,11 @@ function buildKitCharts() {
   // Tabela de lotes
   const tbody = document.getElementById('kitLotesTableBody');
   if (tbody) {
-    if (!KIT_LOTES.length) {
-      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text3);padding:24px">Nenhum lote de Kit Médico cadastrado ainda.</td></tr>';
+    if (!kitVisiveis.length) {
+      const msg = KIT_LOTES.length ? 'Nenhum lote de Kit Médico no período selecionado.' : 'Nenhum lote de Kit Médico cadastrado ainda.';
+      tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--text3);padding:24px">${msg}</td></tr>`;
     } else {
-      tbody.innerHTML = KIT_LOTES.map(l => `
+      tbody.innerHTML = kitVisiveis.map(l => `
         <tr>
           <td><strong>${l.id || '—'}</strong></td>
           <td style="color:${l.obs ? 'var(--text)' : 'var(--text3)'};font-style:${l.obs ? 'normal' : 'italic'}">${l.obs ? l.obs.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '—'}</td>
@@ -2821,7 +2849,7 @@ carregarLotes();
   body.tv-ativo #tvStage.tv-visivel { display: flex; }
 
   #tvStageTitulo {
-    font-size: clamp(22px, 3vw, 34px);
+    font-size: clamp(24px, 3vw, 34px);
     font-weight: 700;
     color: var(--text, #e6e9ef);
     margin-bottom: 24px;
@@ -2846,8 +2874,8 @@ carregarLotes();
     flex-direction: column;
     box-sizing: border-box;
   }
-  #tvStageCorpo .chart-panel .chart-title { font-size: 22px !important; margin-bottom: 10px; }
-  #tvStageCorpo .chart-panel .chart-insight { font-size: 15px !important; margin-bottom: 12px; }
+  #tvStageCorpo .chart-panel .chart-title { font-size: 24px !important; margin-bottom: 8px; }
+  #tvStageCorpo .chart-panel .chart-insight { font-size: 16px !important; margin-bottom: 12px; }
   #tvStageCorpo .chart-panel .chart-wrap { flex: 1 1 auto; height: auto !important; min-height: 0; }
   #tvStageCorpo .chart-panel > .chart-actions,
   #tvStageCorpo .chart-panel button { display: none !important; }
@@ -2861,11 +2889,11 @@ carregarLotes();
     z-index: 100000;
     display: none;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     background: rgba(20,22,32,0.82);
     border: 1px solid rgba(255,255,255,0.12);
     border-radius: 40px;
-    padding: 10px 18px;
+    padding: 8px 16px;
     backdrop-filter: blur(6px);
   }
   body.tv-ativo #tvControles.tv-visivel { display: flex; }
