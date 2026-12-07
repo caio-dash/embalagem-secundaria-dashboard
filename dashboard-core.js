@@ -931,3 +931,162 @@ function updateNavBadge() {
   const range = meses.length ? `${meses[0].nome}–${meses[meses.length-1].nome}` : '—';
   document.getElementById('navBadge').textContent = `${range} · ${LOTES.length} lote${LOTES.length===1?'':'s'} · ${fNum(totalProd)} un.`;
 }
+
+
+// ═══════════════════════════════════════════════════════════════════════════
+// KIT MÉDICO — filtros de período (agrupamento + intervalo personalizado)
+// Compartilhado pelos dois dashboards. As funções "puras" (kitDatasDoLote,
+// kitLoteNoPeriodo, kitAgruparLotes, kitPctInsumo) não tocam no DOM e são
+// cobertas por tests/teste-kit-filtros.js.
+// ═══════════════════════════════════════════════════════════════════════════
+let kitGranularidade = 'lote';        // 'lote' | 'mensal' | 'trimestral' | 'semestral'
+let kitFiltroPersonalizado = false;   // true depois que a pessoa mexe no De/Até
+
+// Intervalo de datas de um lote: usa o campo "per" (ex.: 03-09/jun); se não der
+// pra interpretar, cai para o mês inteiro (campo "mes"). null se nada serve.
+function kitDatasDoLote(l) {
+  const r = perToDateRange(l.per, anoDoMes(l.mes));
+  if (r) return { inicio: r.inicio, fim: r.fim };
+  const idx = MES_ORDER.indexOf(l.mes);
+  if (idx < 0) return null;
+  const ano = ANO_MIN + Math.floor(idx / 12), m = idx % 12;
+  return { inicio: new Date(ano, m, 1), fim: new Date(ano, m, diasNoMes(m, ano)) };
+}
+
+// Mesma regra da aba Descarte: o lote entra se o seu período encosta no intervalo.
+function kitLoteNoPeriodo(l, de, ate) {
+  if (de > ate) return false;
+  const d = kitDatasDoLote(l);
+  if (!d) return true; // sem como localizar no tempo: não esconde
+  return d.inicio <= ate && d.fim >= de;
+}
+
+function kitGrupoDoLote(l, gran) {
+  const idx = MES_ORDER.indexOf(l.mes);
+  const m = idx >= 0 ? idx % 12 : 0;
+  const ano = anoDoMes(l.mes), yy = String(ano).slice(2);
+  if (gran === 'mensal') return { key: l.mes, label: l.mes, order: idx };
+  if (gran === 'trimestral') {
+    const q = Math.floor(m / 3) + 1;
+    return { key: 'Q' + q + '-' + ano, label: 'Q' + q + '/' + yy, order: ano * 10 + q };
+  }
+  const s = m < 6 ? 1 : 2; // semestral
+  return { key: 'S' + s + '-' + ano, label: 'S' + s + '/' + yy, order: ano * 10 + s };
+}
+
+// Soma uma lista tratando "tudo nulo" como nulo (em vez de 0 enganoso).
+function kitSomaOuNulo(vals) {
+  const v = vals.filter(x => x !== null && x !== undefined && !isNaN(x));
+  return v.length ? v.reduce((a, b) => a + b, 0) : null;
+}
+
+// Devolve a lista de itens a plotar. Em 'lote' devolve os próprios lotes; nos demais,
+// um item por mês/trimestre/semestre com volumes, PNP e desvios SOMADOS e, por insumo,
+// a soma das quantidades descartadas e a soma do planejado do insumo (para o % ponderado).
+function kitAgruparLotes(lotes, gran, meta) {
+  if (!gran || gran === 'lote') return lotes.slice();
+  const grupos = new Map();
+  lotes.forEach(l => {
+    const g = kitGrupoDoLote(l, gran);
+    if (!grupos.has(g.key)) grupos.set(g.key, { g, lotes: [] });
+    grupos.get(g.key).lotes.push(l);
+  });
+  return [...grupos.values()]
+    .sort((a, b) => a.g.order - b.g.order)
+    .map(({ g, lotes: ls }) => {
+      const insumos = {}, planIns = {};
+      meta.forEach(m => {
+        const com = ls.filter(l => l.plan && l.insumos && l.insumos[m.key] !== null && l.insumos[m.key] !== undefined);
+        insumos[m.key] = com.length ? com.reduce((a, l) => a + l.insumos[m.key], 0) : null;
+        planIns[m.key] = com.length ? com.reduce((a, l) => a + l.plan * m.prop, 0) : null;
+      });
+      return {
+        id: g.label, _agrupado: true, nLotes: ls.length,
+        plan: kitSomaOuNulo(ls.map(l => l.plan)),
+        prod: kitSomaOuNulo(ls.map(l => l.prod)),
+        pnp: kitSomaOuNulo(ls.map(l => l.pnp)),
+        desvAb: ls.reduce((a, l) => a + (l.desvAb || 0), 0),
+        insumos, planIns,
+      };
+    });
+}
+
+// % de descarte de um insumo num item (lote ou grupo). null quando não há base de cálculo.
+function kitPctInsumo(item, ins) {
+  const qtd = item.insumos ? (item.insumos[ins.key] ?? null) : null;
+  if (qtd === null) return null;
+  const base = item.planIns ? item.planIns[ins.key] : (item.plan ? item.plan * ins.prop : null);
+  return base > 0 ? (qtd / base * 100) : null;
+}
+
+function kitRotuloGran(gran) {
+  return { lote: 'por lote', mensal: 'por mês', trimestral: 'por trimestre', semestral: 'por semestre' }[gran] || 'por lote';
+}
+
+// ── UI ──────────────────────────────────────────────────────────────────────
+// Lotes de Kit que passam no filtro De/Até atual (todos, se os selects não existem).
+function kitLotesFiltrados() {
+  if (!document.getElementById('kitDeAno')) return KIT_LOTES.slice();
+  const de = getDataCustom('kitDe'), ate = getDataCustom('kitAte');
+  return KIT_LOTES.filter(l => kitLoteNoPeriodo(l, de, ate));
+}
+
+function kitSetGranularidade(gran, btn) {
+  kitGranularidade = gran;
+  document.querySelectorAll('#kitGranSelector .lote-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  buildKitCharts();
+}
+
+function kitFiltroMudou(qual) {
+  kitFiltroPersonalizado = true;
+  if (qual) popularDias(qual === 'de' ? 'kitDeDia' : 'kitAteDia', qual === 'de' ? 'kitDeMes' : 'kitAteMes', qual === 'de' ? 'kitDeAno' : 'kitAteAno');
+  buildKitCharts();
+}
+
+function kitResetarPeriodo() {
+  kitFiltroPersonalizado = false;
+  buildKitCharts();
+}
+
+function kitPreencherData(prefixo, d) {
+  document.getElementById(prefixo + 'Ano').value = d.getFullYear();
+  document.getElementById(prefixo + 'Mes').value = d.getMonth();
+  popularDias(prefixo + 'Dia', prefixo + 'Mes', prefixo + 'Ano');
+  document.getElementById(prefixo + 'Dia').value = d.getDate();
+}
+
+// Mantém os selects coerentes com os dados. Sem personalização do usuário, o intervalo
+// acompanha SEMPRE o primeiro→último lote (inclui lotes novos); com personalização, só
+// garante que o ano selecionado exista nas opções e preserva a escolha.
+function kitSincronizarFiltros() {
+  if (!document.getElementById('kitDeAno')) return;
+  const datas = KIT_LOTES.map(kitDatasDoLote).filter(Boolean);
+  const anos = new Set(datas.flatMap(d => [d.inicio.getFullYear(), d.fim.getFullYear()]));
+  if (!anos.size) anos.add(BASE_YEAR);
+  const guardado = {};
+  ['kitDeAno','kitAteAno','kitDeMes','kitAteMes','kitDeDia','kitAteDia'].forEach(id => { guardado[id] = document.getElementById(id).value; });
+  if (kitFiltroPersonalizado) { anos.add(+guardado.kitDeAno || BASE_YEAR); anos.add(+guardado.kitAteAno || BASE_YEAR); }
+  const anosHtml = [...anos].sort().map(a => `<option value="${a}">${a}</option>`).join('');
+  const mesesHtml = NOMES_MESES.map((n, i) => `<option value="${i}">${n}</option>`).join('');
+  ['kitDeAno','kitAteAno'].forEach(id => { document.getElementById(id).innerHTML = anosHtml; });
+  ['kitDeMes','kitAteMes'].forEach(id => { document.getElementById(id).innerHTML = mesesHtml; });
+
+  if (kitFiltroPersonalizado) {
+    ['kitDeAno','kitAteAno','kitDeMes','kitAteMes'].forEach(id => { document.getElementById(id).value = guardado[id]; });
+    popularDias('kitDeDia','kitDeMes','kitDeAno');  document.getElementById('kitDeDia').value = guardado.kitDeDia;
+    popularDias('kitAteDia','kitAteMes','kitAteAno'); document.getElementById('kitAteDia').value = guardado.kitAteDia;
+  } else {
+    const ini = datas.length ? new Date(Math.min(...datas.map(d => +d.inicio))) : new Date(BASE_YEAR, 0, 1);
+    const fim = datas.length ? new Date(Math.max(...datas.map(d => +d.fim)))    : new Date(BASE_YEAR, 11, 31);
+    kitPreencherData('kitDe', ini);
+    kitPreencherData('kitAte', fim);
+  }
+  const aviso = document.getElementById('kitPeriodoInfo');
+  if (aviso) {
+    const de = getDataCustom('kitDe'), ate = getDataCustom('kitAte');
+    aviso.textContent = de > ate ? '⚠ A data inicial é posterior à final — nenhum lote exibido.' : '';
+  }
+  const bt = document.getElementById('kitPeriodoReset');
+  if (bt) bt.style.display = kitFiltroPersonalizado ? '' : 'none';
+}
